@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # tsup builds the .d.ts files through the TypeScript compiler API,
+      # which typescript@7 does not ship.
+      - dependency-name: typescript
+        versions: [">=7.0.0"]
     groups:
       minor-and-patch:
         update-types:
